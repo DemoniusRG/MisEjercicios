@@ -15,9 +15,9 @@ window.LEONIDA_DATA = {
   places:[
     ["Vice City","vice-city","Ciudad"],["Vice Beach","vice-city","Zona costera"],["Ocean Beach","vice-city","Barrio / playa"],["Washington Beach","vice-city","Barrio / playa"],["Downtown Vice City","vice-city","Barrio"],["Little Cuba","vice-city","Barrio"],["Crosstown","vice-city","Barrio"],["Bayside","vice-city","Barrio"],["Stockyard","vice-city","Barrio"],["Southside","vice-city","Barrio"],["Tequesta","vice-city","Barrio"],["La Perle","vice-city","Barrio"],["Rockridge","vice-city","Barrio"],["Port Vice City","vice-city","Puerto"],["Vice City International Airport (VCIA)","vice-city","Aeropuerto"],
     ["Leonida Keys","keys","Archipiélago"],["Key Lento","keys","Cayo"],["Southwind","keys","Localidad / zona"],["Watson Bay","keys","Bahía"],["Pelican Valley","keys","Humedal"],["Capri","keys","Localidad"],["Belpoint","keys","Localidad"],["Corsair Key","keys","Cayo"],["Goose Key","keys","Cayo"],["Mile Zero Air Station","keys","Aeródromo"],
-    ["Grassrivers","grassrivers","Humedal"],["Hamlet","grassrivers","Localidad"],["Lake Leonida","grassrivers","Lago"],
+    ["Grassrivers","grassrivers","Humedal"],["Hamlet","general","Localidad"],["Lake Leonida","general","Lago"],
     ["Port Gellhorn","port-gellhorn","Localidad"],["Draper Island","port-gellhorn","Isla"],["Buckskin Swamp","port-gellhorn","Pantano"],["Emerald Springs","port-gellhorn","Zona natural"],["Manifest Canyon","port-gellhorn","Cañón"],["Breakwater Quarry","port-gellhorn","Cantera"],["Gellhorn Raceway","port-gellhorn","Circuito"],
-    ["Ambrosia","ambrosia","Localidad"],["Allied Crystal Sugar Refinery","ambrosia","Industria"],
+    ["Ambrosia","ambrosia","Localidad"],,
     ["Mount Kalaga National Park","mount-kalaga","Parque nacional"],["Grayson","mount-kalaga","Localidad"],["Bonanza","mount-kalaga","Localidad"],["Millport","mount-kalaga","Localidad"],["Lake Tallaloko","mount-kalaga","Lago"],["Dawson Dam","mount-kalaga","Presa"],["Moreau","mount-kalaga","Localidad"],["MacAlister Gold Mine","mount-kalaga","Mina"]
   ]
 };
