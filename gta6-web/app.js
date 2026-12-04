@@ -136,7 +136,7 @@
   }
   function selectPlace(place, moveMap) {
     activeId=place.id;
-    selectedPanel.innerHTML='<span class="eyebrow">UBICACIÓN · '+safe(place.id)+'</span><h4>'+safe(place.name)+'</h4><p>'+safe(place.area || "Leonida")+'</p><div class="detail-tags">'+place.tags.map(tag=>'<span>'+safe(tag)+'</span>').join("")+'</div><button type="button" class="detail-found" id="detailFound">'+(found.has(place.id)?"✓ Encontrado":"Marcar como encontrado")+'</button><small class="detail-source">Fuente: GTADB y colaboradores · CC BY 4.0</small>';
+    selectedPanel.innerHTML='<span class="eyebrow">UBICACIÓN · '+safe(place.id)+'</span><h4>'+safe(place.name)+'</h4><p>'+safe(place.area || "Leonida")+'</p><div class="detail-tags">'+place.tags.map(tag=>'<span>'+safe(tag)+'</span>').join("")+'</div><button type="button" class="detail-found" id="detailFound">'+(found.has(place.id)?"✓ Encontrado":"Marcar como encontrado")+'</button><small class="detail-source"><a href="https://map.gtadb.org" target="_blank" rel="noopener noreferrer">GTA VI Landmarks Data — GTADB.org</a> · CC BY 4.0</small>';
     $("#mapSideTitle").textContent=place.name;
     $("#mapSideIntro").textContent=(place.category || "Ubicación")+(place.area?" · "+place.area:"");
     results.querySelectorAll(".place-item").forEach((item,index)=>item.classList.toggle("active",visiblePlaces[index]?.id===place.id));
