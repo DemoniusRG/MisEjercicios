@@ -38,3 +38,9 @@ Proyecto de fans independiente, sin afiliación ni respaldo de Rockstar Games o 
 
 ## Limitaciones conocidas
 El atlas no sustituye al mapa oficial ni a una guía completa del juego. Las ubicaciones precisas, puntos de interés interactivos, actividades, coleccionables, rutas y coordenadas deben añadirse solo después de comprobarlos en el juego o en fuentes verificables.
+
+## Publicar con GitHub Pages
+
+Se incluye el workflow `.github/workflows/deploy-gta6-pages.yml` para publicar la carpeta `gta6-web/` como sitio estático.
+
+**Paso manual pendiente:** en GitHub abre Settings → Pages → Build and deployment y selecciona **GitHub Actions** como Source. Después, ejecuta el workflow desde Actions (o realiza un nuevo cambio en `gta6-web/`). El despliegue no se puede activar desde esta integración porque no expone la configuración de Pages del repositorio.
