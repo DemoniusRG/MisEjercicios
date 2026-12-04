@@ -1,61 +1,31 @@
-# Fase 1 — Investigación y fuentes
+# Investigación y fuentes del atlas
 
-Fecha de revisión: 4 de diciembre de 2026.
+Última revisión de la implementación cartográfica: 4 de diciembre de 2026.
 
-## Estado del juego
+## Referencia funcional
+GTABase presenta un mapa interactivo con búsqueda, filtros por categorías, marcadores y seguimiento de progreso. Se toma como referencia de funciones, no se copia su código, su diseño, sus teselas ni su catálogo.
+Página de referencia: https://www.gtabase.com/es/gta-6/mapa/
 
-Rockstar Games anunció que Grand Theft Auto VI está disponible desde el 19 de noviembre de 2026 para PlayStation 5 y Xbox Series X|S. La web debe tratar el juego como publicado. No se debe presentar información anterior al lanzamiento como si fuera el estado actual.
+## Base cartográfica elegida
+GTADB publica un repositorio comunitario con código MIT y declara sus datos y teselas bajo CC BY 4.0, con atribución a GTADB.org y todos sus colaboradores:
+https://github.com/rolux/gtadb.org
 
-Fuente primaria:
-- https://www.rockstargames.com/es/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available
+Snapshot utilizado: `c47b7afd83b5578cfd4a8ecda4cb38684eeab658`.
+- Teselas: `maps/tiles/6/day`.
+- Ubicaciones: `map/data/6/landmarks.json`.
+- No se consulta el servicio de mapas en vivo de GTADB; la web carga los archivos del commit fijado en GitHub.
+- Las coordenadas se mantienen en el sistema local de la cartografía comunitaria.
 
-## Fuentes oficiales de contenido
+## Clasificación editorial
+- Confirmado por Rockstar: aparece en una fuente oficial.
+- Verificado en el juego: observado directamente; registrar versión/contexto si procede.
+- Comunitario / pendiente de verificar: aportado por jugadores o fuentes secundarias.
+- Hipótesis: interpretación claramente etiquetada.
 
-- Página oficial de GTA VI: https://www.rockstargames.com/es/VI
-- Lugares y personajes de Leonida: https://www.rockstargames.com/es/VI/only-in-leonida/vice-city
-- Galería oficial de capturas: https://www.rockstargames.com/VI/media/screenshots
-- Descargas y material oficial: https://www.rockstargames.com/VI/media
-- Tráiler 2 oficial: https://www.rockstargames.com/es/newswire/article/3928aaa9471o3a/grand-theft-auto-vi-watch-trailer-2-now
+Las coordenadas del catálogo comunitario no deben presentarse como coordenadas oficiales de Rockstar. No se inventan ubicaciones ni límites de regiones.
 
-La web oficial identifica, entre otros, a Jason Duval, Lucia Caminos, Cal Hampton, Boobie Ike y Dre'Quan Priest. La galería oficial etiqueta material de lugares como Vice City, Leonida Keys, Port Gellhorn, Grassrivers y Ambrosia. Añadir cada lugar, personaje o dato a la base de datos solo después de comprobarlo en una fuente primaria o en el juego.
+## 3D urbano
+MapLibre/Three.js pueden representar geometría 3D, pero para edificios grises colocados correctamente se necesitan huellas o modelos urbanos con coordenadas verificables y licencia compatible. El snapshot GTADB utilizado aquí contiene teselas 2D y puntos de interés, no una capa completa de huellas de edificios. Por eso el modo de edificios 3D no se simula con cubos inventados. Se deja como fase posterior de investigación.
 
-## Clasificación editorial obligatoria
-
-Cada dato de la web tendrá uno de estos estados:
-- **Confirmado por Rockstar:** aparece en una fuente oficial de Rockstar.
-- **Verificado en el juego:** observado directamente en el juego; registrar versión y contexto cuando sea relevante.
-- **Comunitario / pendiente de verificar:** aportado por jugadores o fuentes secundarias; no presentarlo como hecho.
-- **Hipótesis:** interpretación o especulación claramente etiquetada.
-
-No inventar coordenadas, nombres de zonas, conexiones de carreteras, misiones, estadísticas ni localizaciones. No convertir una ubicación aproximada de una captura en coordenada exacta.
-
-## Derechos de autor: conclusión inicial
-
-Las condiciones legales de Rockstar reservan los derechos sobre sus contenidos, incluidos textos, datos, diseños, gráficos, fotografías, sonidos, música, personajes, nombres, ubicaciones, historias y otros materiales. La licencia de uso descrita en sus condiciones es personal y no comercial, y restringe copiar, distribuir, modificar, crear obras derivadas o explotar comercialmente el contenido salvo autorización escrita o una excepción legal aplicable.
-
-Política oficial sobre publicaciones de material protegido:
-https://support.rockstargames.com/articles/7bNaeoMFTV0iUDGhStTXvz/policy-on-posting-copyrighted-rockstar-games-material
-
-La política indica que Take-Two generalmente no se opone a ciertos usos ocasionales y no comerciales de material por fans, pero aclara que esa política no cubre explotación comercial, publicidad ni publicación digital comercial y que puede retirar material. Por tanto:
-- No asumir que una web fan puede monetizar capturas, vídeos, mapas, arte, logos o recursos del juego.
-- No reutilizar el mapa oficial descargable como mapa web sin permiso/licencia que cubra expresamente ese uso.
-- Si se pretende monetizar la web o usar recursos oficiales, solicitar autorización escrita a Take-Two/Rockstar y obtener revisión jurídica antes de publicar.
-- El aviso de “fan-made / no afiliado” no concede derechos ni sustituye una licencia.
-
-Condiciones legales oficiales:
-https://www.rockstargames.com/es/legal
-
-## Política de mapas
-
-No se ha aprobado todavía ninguna base cartográfica de GTA VI para su incorporación. La descarga pública de una imagen o póster no demuestra que se permita alojarla, recortarla, transformarla, georreferenciarla o utilizarla en una web.
-
-Antes de implementar el mapa:
-1. Identificar propietario y fuente original.
-2. Obtener licencia o permiso escrito que cubra publicación web, modificaciones y, si aplica, uso comercial.
-3. Guardar evidencia de los términos y fecha de revisión.
-4. Si no hay autorización clara, no incorporar el recurso.
-5. No copiar mapas comunitarios ni extraer recursos del juego.
-
-## Decisión de la fase 1
-
-La investigación inicial está documentada. El desarrollo visual y técnico puede continuar con recursos originales y datos claramente atribuidos, pero el mapa de juego y cualquier material protegido quedan bloqueados hasta verificar permisos suficientes.
+## Propiedad intelectual
+La licencia CC BY 4.0 de GTADB se aplica a los recursos identificados en el repositorio y no otorga derechos sobre materiales de Rockstar que pudieran aparecer en otros recursos. No se copian las teselas de GTABase ni se alojan imágenes oficiales.
