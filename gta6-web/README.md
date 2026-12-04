@@ -43,4 +43,4 @@ El atlas no sustituye al mapa oficial ni a una guía completa del juego. Las ubi
 
 Se incluye el workflow `.github/workflows/deploy-gta6-pages.yml` para publicar la carpeta `gta6-web/` como sitio estático.
 
-**Paso manual pendiente:** en GitHub abre Settings → Pages → Build and deployment y selecciona **GitHub Actions** como Source. Después, ejecuta el workflow desde Actions (o realiza un nuevo cambio en `gta6-web/`). El despliegue no se puede activar desde esta integración porque no expone la configuración de Pages del repositorio.
+El workflow intenta habilitar GitHub Pages automáticamente mediante `actions/configure-pages`. Si la política de la cuenta o del repositorio bloquea esa habilitación, abre Settings → Pages → Build and deployment y selecciona **GitHub Actions** como Source. Después, vuelve a ejecutar el workflow desde Actions.
