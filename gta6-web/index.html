@@ -9,7 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"><link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"><link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" defer></script>
   <script src="data.js" defer></script>
   <script src="app.js" defer></script>
 </head>
@@ -33,34 +35,33 @@
     </section>
     <div class="ticker"><div>VICE CITY <i>✳</i> LEONIDA KEYS <i>✳</i> GRASSRIVERS <i>✳</i> PORT GELLHORN <i>✳</i> AMBROSIA <i>✳</i> MOUNT KALAGA <i>✳</i></div></div>
     <section class="section-wrap map-section" id="mapa">
-      <div class="section-heading"><div><div class="eyebrow">01 — CARTOGRAFÍA</div><h2>Explora <em>Leonida.</em></h2></div><p>Mapa vectorial ligero de referencia, basado en la distribución general de las zonas del póster oficial. No reproduce el arte de Rockstar ni pretende mostrar coordenadas exactas.</p></div>
-      <div class="map-toolbar"><div><span class="map-live-dot"></span> MAPA VECTORIAL · CARGA INSTANTÁNEA</div><a href="https://www.rockstargames.com/VI/media/artwork-wallpapers" target="_blank" rel="noopener noreferrer">Abrir / descargar mapa oficial ↗</a></div>
-      <div class="map-workspace">
-        <div class="map-canvas" id="mapCanvas">
-          <svg id="leonidaMap" viewBox="0 0 900 690" role="img" aria-label="Mapa esquemático vectorial de Leonida con regiones y cinco condados, ubicaciones aproximadas">
-            <defs><pattern id="mapGrid" width="45" height="45" patternUnits="userSpaceOnUse"><path d="M45 0H0V45" fill="none" stroke="#a9c5b7" stroke-opacity=".10" stroke-width="1"/></pattern><linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#122b38"/><stop offset="1" stop-color="#1b4148"/></linearGradient><linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#637e68"/><stop offset="1" stop-color="#344e48"/></linearGradient></defs>
-            <rect width="900" height="690" fill="url(#sea)"/><rect width="900" height="690" fill="url(#mapGrid)"/>
-            <g class="contours" fill="none" stroke="#a9c5b7" stroke-opacity=".13"><path d="M20 110Q190 30 330 110T650 95T900 120M0 160Q170 80 350 160T700 150T900 175M30 560Q180 480 340 560T650 550T900 570M10 610Q170 540 330 620T680 610T900 630"/></g>
-            <path class="landmass" d="M190 58L350 42 485 67 600 120 710 185 752 260 730 320 780 390 746 465 695 515 655 580 585 603 535 560 480 582 430 545 380 560 320 520 265 495 230 430 180 385 140 300 125 220 145 145Z"/>
-            <path class="island" d="M610 570Q670 555 705 580L740 620 715 635 670 610 630 615Z"/><path class="island" d="M530 625Q570 615 600 640L590 654 550 650Z"/><path class="island" d="M760 535Q790 520 812 540L800 555 770 555Z"/>
-            <path class="river" d="M360 170Q405 230 380 290T430 400Q470 455 430 520"/><path class="river" d="M470 250Q520 300 495 350T530 455"/>
-            <g class="roads"><path d="M250 150Q390 180 500 260T690 360"/><path d="M210 360Q330 330 430 400T650 500"/><path d="M380 90Q410 220 450 330T570 570"/><path d="M300 480Q410 450 550 500T690 580"/></g>
-            <g class="county-label"><text x="400" y="100">LUMMOX</text><text x="230" y="325">KELLY</text><text x="570" y="265">LEONARD</text><text x="680" y="445">VICE-DALE</text><text x="455" y="535">MARIANA</text></g>
-            <g class="map-ocean-label"><text x="32" y="630">GOLFO DE LEONIDA</text><text x="730" y="220">ATLÁNTICO</text><text x="760" y="655">LEONIDA BAY</text></g>
-            <g id="regionMarkers"></g>
-            <g class="map-north"><path d="M842 52l-10 27 10-6 10 6z"/><text x="842" y="42">N</text></g>
-          </svg>
-          <div class="map-overlay-note">ESQUEMA ORIENTATIVO · SIN ESCALA</div><div class="map-controls" aria-label="Controles de zoom"><button type="button" id="zoomIn" aria-label="Acercar">+</button><button type="button" id="zoomOut" aria-label="Alejar">−</button><button type="button" id="zoomReset" aria-label="Restablecer zoom">↺</button></div>
+      <div class="section-heading"><div><div class="eyebrow">01 — CARTOGRAFÍA</div><h2>Explora <em>Leonida.</em></h2></div><p>Explora el mapa comunitario detallado de Leonida: desplázate, acerca, busca ubicaciones y filtra por región o categoría. Las posiciones conservan su fuente y su grado de incertidumbre.</p></div>
+      <div class="map-toolbar"><div><span class="map-live-dot"></span> CARTOGRAFÍA COMUNITARIA · DATOS ATRIBUIDOS</div><span class="map-source">Base cartográfica: GTADB / colaboradores · CC BY 4.0</span></div>
+      <div class="map-workspace map-workspace-live">
+        <div class="map-canvas map-canvas-live">
+          <div id="leonidaMap" role="application" aria-label="Mapa interactivo de Leonida. Arrastra para moverte, usa la rueda para acercar y pulsa los marcadores para ver información."></div>
+          <div class="map-overlay-note"><span class="map-live-dot"></span> MAPA REAL DE LA COMUNIDAD · NO ES UN DIBUJO INVENTADO</div>
+          <div class="map-controls map-controls-live" aria-label="Controles del mapa">
+            <button type="button" id="zoomIn" aria-label="Acercar">+</button>
+            <button type="button" id="zoomOut" aria-label="Alejar">−</button>
+            <button type="button" id="zoomReset" aria-label="Ver Leonida completa">⌂</button>
+            <button type="button" id="mapFullscreen" aria-label="Pantalla completa">⛶</button>
+          </div>
+          <div class="map-loading" id="mapLoading"><span class="loading-spinner"></span><b>Cargando cartografía de Leonida</b><small>Preparando teselas y ubicaciones comunitarias…</small></div>
         </div>
-        <aside class="map-sidebar">
-          <div class="map-side-head"><div class="eyebrow">ÍNDICE GEOGRÁFICO</div><h3 id="mapSideTitle">Seis regiones</h3><p id="mapSideIntro">Selecciona una región del mapa o de la lista para ver su ficha.</p></div>
-          <div class="map-search"><label for="placeSearch">Buscar lugar</label><input id="placeSearch" type="search" placeholder="Ej. Ocean Beach, Key Lento..." autocomplete="off"></div>
-          <div class="map-filters"><label for="regionFilter">Filtrar por región</label><select id="regionFilter"><option value="all">Todas las regiones</option></select></div>
-          <div class="place-results" id="placeResults" aria-live="polite"></div>
-          <div class="map-selected" id="mapSelected"><span class="eyebrow">REGIÓN SELECCIONADA</span><h4>Vice City</h4><p>Elige una ubicación para consultar su ficha y fuente.</p></div>
+        <aside class="map-sidebar map-sidebar-live">
+          <div class="map-side-head"><div class="eyebrow">EXPLORADOR DE LEONIDA</div><h3 id="mapSideTitle">Cargando mapa…</h3><p id="mapSideIntro">Mapa comunitario con ubicaciones georreferenciadas y filtros.</p></div>
+          <div class="map-search"><label for="placeSearch">BUSCAR UBICACIÓN</label><input id="placeSearch" type="search" placeholder="Nombre, barrio, local o ID…" autocomplete="off"></div>
+          <div class="map-filters"><label for="regionFilter">REGIÓN</label><select id="regionFilter"><option value="all">Toda Leonida</option></select></div>
+          <div class="map-filters"><label for="categoryFilter">CATEGORÍA</label><select id="categoryFilter"><option value="all">Todas las categorías</option></select></div>
+          <div class="map-list-heading"><span>RESULTADOS</span><b id="resultCount">—</b></div>
+          <div class="place-results" id="placeResults" aria-live="polite"><p class="empty-results">Cargando catálogo…</p></div>
+          <div class="map-selected" id="mapSelected"><span class="eyebrow">DETALLE</span><h4>Selecciona un marcador</h4><p>Al pulsar una ubicación aparecerán aquí sus datos y su fuente.</p></div>
+          <div class="map-progress"><span>UBICACIONES MARCADAS</span><b id="progressCount">0 / 0</b></div>
         </aside>
       </div>
-      <p class="map-disclaimer">Importante: Rockstar publica un póster cartográfico oficial con nombres y una cuadrícula, pero no define fronteras administrativas detalladas ni coordenadas jugables para todas las etiquetas. Las posiciones de las regiones en este dibujo son aproximadas; no se deben usar para navegación dentro del juego.</p>
+      <div class="map-footer-row"><p class="map-disclaimer">Las posiciones proceden de una base comunitaria CC BY 4.0. Pueden ser aproximadas y no equivalen a coordenadas oficiales de Rockstar. Se conserva el identificador original para poder rastrear cada entrada.</p><div class="map-credits"><a href="https://github.com/rolux/gtadb.org" target="_blank" rel="noopener noreferrer">Datos y mapa: GTADB ↗</a><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Licencia CC BY 4.0 ↗</a></div></div>
+      <div class="map-3d-note"><span class="map-3d-icon">3D</span><div><b>Edificios grises en 3D: siguiente fase, sin inventar geometría.</b><p>La fuente cartográfica disponible aporta el mapa y puntos de interés, pero no huellas verificadas de todos los edificios. No dibujaremos bloques falsos sobre la ciudad. La vista 3D se incorporará cuando tengamos geometría urbana reutilizable y atribuible.</p></div></div>
     </section>
     <section class="regions-section" id="regiones"><div class="section-wrap"><div class="section-heading"><div><div class="eyebrow">02 — TERRITORIOS</div><h2>Seis regiones de <em>Leonida.</em></h2></div><p>Los nombres están confirmados en la web oficial de Rockstar. Las descripciones se limitan a lo que puede sostenerse con sus materiales.</p></div><div class="region-grid" id="regionCards"></div></div></section>
     <section class="section-wrap characters-section" id="personajes"><div class="section-heading"><div><div class="eyebrow">03 — PROTAGONISTAS</div><h2>Dos vidas. <em>Un destino.</em></h2></div><p>Perfiles breves basados en las biografías oficiales, sin revelar acontecimientos de la historia.</p></div><div class="character-grid">
