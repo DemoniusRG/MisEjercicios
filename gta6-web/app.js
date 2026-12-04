@@ -90,7 +90,7 @@
     regions.forEach(region => {
       const option=document.createElement("option");option.value=region.id;option.textContent=region.name;regionFilter.append(option);
     });
-    const tags=[...new Set(allPlaces.map(place=>place.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
+    const tags=[...new Set(allPlaces.flatMap(place=>place.tags.map(tag=>tag.replace(/^#/,""))).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
     tags.forEach(tag=>{const option=document.createElement("option");option.value=tag;option.textContent=tag.replace(/[-_]/g," ");categoryFilter.append(option);});
   }
   function matchesFilters(place) {
@@ -99,7 +99,7 @@
     const haystack=(place.name+" "+place.area+" "+place.id+" "+place.tags.join(" ")).toLocaleLowerCase("es");
     return (!query || haystack.includes(query)) &&
       (region==="all" || place.regionId===region) &&
-      (category==="all" || place.category===category);
+      (category==="all" || place.tags.some(tag=>tag.replace(/^#/,"")===category));
   }
   function renderResults() {
     visiblePlaces=allPlaces.filter(matchesFilters);
