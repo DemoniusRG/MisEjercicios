@@ -33,7 +33,7 @@
     const x = region.x * 9, y = region.y * 6.9;
     group.innerHTML = '<circle class="pin-halo" cx="'+x+'" cy="'+y+'" r="20"></circle><circle class="pin-core" cx="'+x+'" cy="'+y+'" r="8"></circle><text x="'+(x+14)+'" y="'+(y-12)+'">'+safe(region.name)+'</text>';
     group.addEventListener("click", () => { filter.value=region.id; selectRegion(region.id); });
-    group.addEventListener("keydown", event => { if(event.key==="Enter" || event.key===" "){event.preventDefault();selectRegion(region.id);} });
+    group.addEventListener("keydown", event => { if(event.key==="Enter" || event.key===" "){event.preventDefault();filter.value=region.id;selectRegion(region.id);} });
     markerLayer.append(group);
   });
 
