@@ -3,107 +3,78 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Atlas independiente de GTA VI: regiones de Leonida, personajes y datos documentados.">
+  <meta name="description" content="Atlas independiente de GTA VI: mapa de referencia de Leonida, regiones, lugares y personajes con fuentes verificables.">
   <meta name="theme-color" content="#10151b">
-  <title>Leonida Atlas — Guía independiente de GTA VI</title>
+  <title>Leonida Atlas — Atlas independiente de GTA VI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="topbar">
-    <a class="brand" href="#inicio" aria-label="Leonida Atlas, inicio"><span class="brand-mark">L<span>·</span></span><span>LEONIDA <b>ATLAS</b><small>GUÍA INDEPENDIENTE DE GTA VI</small></span></a>
+    <a class="brand" href="#inicio"><span class="brand-mark">L<span>·</span></span><span>LEONIDA <b>ATLAS</b><small>GUÍA INDEPENDIENTE DE GTA VI</small></span></a>
     <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
-    <nav id="mainNav">
-      <a class="active" href="#inicio">Inicio</a><a href="#mapa">Mapa</a><a href="#regiones">Regiones</a><a href="#personajes">Personajes</a><a href="#datos">Datos</a>
-    </nav>
-    <a class="top-cta" href="https://www.rockstargames.com/VI" target="_blank" rel="noopener noreferrer">Web oficial <span>↗</span></a>
+    <nav id="mainNav"><a class="active" href="#inicio">Inicio</a><a href="#mapa">Mapa</a><a href="#regiones">Regiones</a><a href="#personajes">Personajes</a><a href="#fuentes">Fuentes</a></nav>
+    <a class="top-cta" href="https://www.rockstargames.com/VI" target="_blank" rel="noopener noreferrer">Rockstar oficial ↗</a>
   </header>
-
   <main>
     <section class="hero section-wrap" id="inicio">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> EXPLORA EL ESTADO DE LEONIDA</div>
-        <h1>Más allá de<br><em>Vice City.</em></h1>
-        <p class="hero-lead">Una guía visual para descubrir las regiones, personajes y lugares del universo de Grand Theft Auto VI.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#mapa">Explorar el mapa <span>↗</span></a><a class="text-link" href="#regiones">Descubrir regiones <span>→</span></a></div>
-        <div class="hero-footnote"><span class="live-dot"></span> INFORMACIÓN DOCUMENTADA · ACTUALIZADA DICIEMBRE 2026</div>
+      <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> ATLAS DE LEONIDA · EDICIÓN DICIEMBRE 2026</div>
+        <h1>Conoce cada<br><em>rincón.</em></h1>
+        <p class="hero-lead">Una guía independiente para explorar las regiones, localidades y referencias públicas de Grand Theft Auto VI. Datos separados de las teorías de la comunidad.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#mapa">Abrir el atlas <span>↗</span></a><a class="text-link" href="https://www.rockstargames.com/VI/media/artwork-wallpapers" target="_blank" rel="noopener noreferrer">Ver mapa original de Rockstar →</a></div>
+        <div class="hero-footnote"><span class="live-dot"></span> GTA VI YA DISPONIBLE · PS5 / XBOX SERIES X|S</div>
       </div>
-      <div class="hero-art" aria-label="Ilustración abstracta original de una ciudad costera al atardecer">
-        <div class="sun"></div><div class="skyline skyline-back"></div><div class="skyline skyline-front"></div>
-        <div class="water"></div><div class="hero-label"><span>01 / LEONIDA</span><b>EL SOL NUNCA<br>SE PONE</b></div>
-        <div class="coordinate">25°46' N&nbsp; 80°12' W<br><span>COORDENADAS ILUSTRATIVAS</span></div>
-      </div>
+      <div class="hero-art" role="img" aria-label="Ilustración geométrica original de una ciudad costera al atardecer"><div class="sun"></div><div class="skyline skyline-back"></div><div class="skyline skyline-front"></div><div class="water"></div><div class="hero-label"><span>LEONIDA / 2026</span><b>EL SOL NUNCA<br>SE PONE</b></div><div class="coordinate">VICE CITY<br><span>ILUSTRACIÓN ORIGINAL</span></div></div>
       <div class="hero-bottom"><span>UN ESTADO. MUCHAS HISTORIAS.</span><span>DESLIZA PARA EXPLORAR ↓</span></div>
     </section>
-
-    <section class="ticker" aria-label="Regiones destacadas"><div>VICE CITY <i>✳</i> LEONIDA KEYS <i>✳</i> GRASSRIVERS <i>✳</i> PORT GELLHORN <i>✳</i> AMBROSIA <i>✳</i> MOUNT KALAGA <i>✳</i> VICE CITY <i>✳</i></div></section>
-
+    <div class="ticker"><div>VICE CITY <i>✳</i> LEONIDA KEYS <i>✳</i> GRASSRIVERS <i>✳</i> PORT GELLHORN <i>✳</i> AMBROSIA <i>✳</i> MOUNT KALAGA <i>✳</i></div></div>
     <section class="section-wrap map-section" id="mapa">
-      <div class="section-heading"><div><div class="eyebrow">01 — CARTOGRAFÍA</div><h2>El mapa de <em>Leonida</em></h2></div><p>Un esquema original para orientarte por las seis regiones anunciadas oficialmente. No representa la geografía exacta del juego.</p></div>
-      <div class="map-layout">
-        <div class="map-frame">
-          <div class="map-topline"><span>LEONIDA / MAPA REGIONAL</span><span class="map-status"><i></i> ESQUEMA INTERACTIVO</span></div>
-          <svg class="region-map" viewBox="0 0 760 510" role="img" aria-label="Mapa esquemático original con seis regiones seleccionables de Leonida">
-            <defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#9bb7b0" stroke-opacity=".09" stroke-width="1"/></pattern></defs>
-            <rect width="760" height="510" fill="url(#grid)"/>
-            <path class="land-shape" d="M145 75 L290 46 425 70 535 128 600 204 570 278 625 355 552 430 430 450 330 410 245 430 170 365 115 275 92 180Z"/>
-            <path class="water-line" d="M35 345 Q145 285 220 335 T390 325 T610 340 T760 300"/>
-            <path class="water-line" d="M60 390 Q160 330 250 380 T450 370 T710 390"/>
-            <g class="map-region" data-region="vice-city" tabindex="0" role="button" aria-label="Seleccionar Vice City"><path d="M395 85 L535 125 600 205 570 278 470 265 420 205Z"/><text x="492" y="185">VICE CITY</text><circle cx="492" cy="210" r="5"/></g>
-            <g class="map-region" data-region="keys" tabindex="0" role="button" aria-label="Seleccionar Leonida Keys"><path d="M570 278 Q650 295 690 360 L660 380 Q620 340 552 330Z"/><text x="650" y="315">KEYS</text><circle cx="625" cy="335" r="5"/></g>
-            <g class="map-region" data-region="grassrivers" tabindex="0" role="button" aria-label="Seleccionar Grassrivers"><path d="M250 185 L395 175 420 285 330 325 225 285Z"/><text x="320" y="250">GRASSRIVERS</text><circle cx="325" cy="270" r="5"/></g>
-            <g class="map-region" data-region="port-gellhorn" tabindex="0" role="button" aria-label="Seleccionar Port Gellhorn"><path d="M145 75 L290 46 310 150 250 185 145 165 92 180Z"/><text x="210" y="125">PORT GELLHORN</text><circle cx="220" cy="145" r="5"/></g>
-            <g class="map-region" data-region="ambrosia" tabindex="0" role="button" aria-label="Seleccionar Ambrosia"><path d="M225 285 L330 325 430 315 470 390 430 450 330 410 245 430 170 365Z"/><text x="340" y="380">AMBROSIA</text><circle cx="350" cy="400" r="5"/></g>
-            <g class="map-region" data-region="mount-kalaga" tabindex="0" role="button" aria-label="Seleccionar Mount Kalaga"><path d="M290 46 L425 70 535 128 420 175 310 150Z"/><text x="410" y="105">MOUNT KALAGA</text><circle cx="410" cy="125" r="5"/></g>
-            <text class="map-ocean" x="48" y="470">GOLFO DE MÉXICO</text><text class="map-ocean" x="620" y="455">OCÉANO ATLÁNTICO</text>
-            <path class="compass" d="M700 55 l-8 22 8 -5 8 5Z"/><text class="compass-text" x="696" y="45">N</text>
+      <div class="section-heading"><div><div class="eyebrow">01 — CARTOGRAFÍA</div><h2>Explora <em>Leonida.</em></h2></div><p>Mapa vectorial ligero de referencia, basado en la distribución general de las zonas del póster oficial. No reproduce el arte de Rockstar ni pretende mostrar coordenadas exactas.</p></div>
+      <div class="map-toolbar"><div><span class="map-live-dot"></span> MAPA VECTORIAL · CARGA INSTANTÁNEA</div><a href="https://www.rockstargames.com/VI/media/artwork-wallpapers" target="_blank" rel="noopener noreferrer">Abrir / descargar mapa oficial ↗</a></div>
+      <div class="map-workspace">
+        <div class="map-canvas" id="mapCanvas">
+          <svg id="leonidaMap" viewBox="0 0 900 690" role="img" aria-label="Mapa esquemático vectorial de Leonida con regiones y cinco condados, ubicaciones aproximadas">
+            <defs><pattern id="mapGrid" width="45" height="45" patternUnits="userSpaceOnUse"><path d="M45 0H0V45" fill="none" stroke="#a9c5b7" stroke-opacity=".10" stroke-width="1"/></pattern><linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#122b38"/><stop offset="1" stop-color="#1b4148"/></linearGradient><linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#637e68"/><stop offset="1" stop-color="#344e48"/></linearGradient></defs>
+            <rect width="900" height="690" fill="url(#sea)"/><rect width="900" height="690" fill="url(#mapGrid)"/>
+            <g class="contours" fill="none" stroke="#a9c5b7" stroke-opacity=".13"><path d="M20 110Q190 30 330 110T650 95T900 120M0 160Q170 80 350 160T700 150T900 175M30 560Q180 480 340 560T650 550T900 570M10 610Q170 540 330 620T680 610T900 630"/></g>
+            <path class="landmass" d="M190 58L350 42 485 67 600 120 710 185 752 260 730 320 780 390 746 465 695 515 655 580 585 603 535 560 480 582 430 545 380 560 320 520 265 495 230 430 180 385 140 300 125 220 145 145Z"/>
+            <path class="island" d="M610 570Q670 555 705 580L740 620 715 635 670 610 630 615Z"/><path class="island" d="M530 625Q570 615 600 640L590 654 550 650Z"/><path class="island" d="M760 535Q790 520 812 540L800 555 770 555Z"/>
+            <path class="river" d="M360 170Q405 230 380 290T430 400Q470 455 430 520"/><path class="river" d="M470 250Q520 300 495 350T530 455"/>
+            <g class="roads"><path d="M250 150Q390 180 500 260T690 360"/><path d="M210 360Q330 330 430 400T650 500"/><path d="M380 90Q410 220 450 330T570 570"/><path d="M300 480Q410 450 550 500T690 580"/></g>
+            <g class="county-label"><text x="400" y="100">LUMMOX</text><text x="230" y="325">KELLY</text><text x="570" y="265">LEONARD</text><text x="680" y="445">VICE-DALE</text><text x="455" y="535">MARIANA</text></g>
+            <g class="map-ocean-label"><text x="32" y="630">GOLFO DE LEONIDA</text><text x="730" y="220">ATLÁNTICO</text><text x="760" y="655">LEONIDA BAY</text></g>
+            <g id="regionMarkers"></g>
+            <g class="map-north"><path d="M842 52l-10 27 10-6 10 6z"/><text x="842" y="42">N</text></g>
           </svg>
-          <div class="map-legend"><span><i class="legend-dot"></i> Región seleccionable</span><span>DISEÑO CARTOGRÁFICO PROPIO</span></div>
+          <div class="map-overlay-note">ESQUEMA ORIENTATIVO · SIN ESCALA</div>
         </div>
-        <aside class="region-detail" id="regionDetail" aria-live="polite">
-          <div class="detail-number">REGIÓN DESTACADA <span>01 / 06</span></div><div class="detail-icon">⌁</div>
-          <div class="eyebrow">LA CIUDAD PRINCIPAL</div><h3>Vice City</h3>
-          <p>La emblemática metrópolis costera vuelve como uno de los grandes escenarios de Leonida.</p>
-          <div class="detail-meta"><span>TIPO</span><b>Ciudad</b></div><div class="detail-meta"><span>ESTADO</span><b><i class="confirmed-dot"></i> Confirmado oficialmente</b></div>
-          <a class="detail-source" href="https://www.rockstargames.com/VI" target="_blank" rel="noopener noreferrer">Consultar fuente oficial ↗</a>
+        <aside class="map-sidebar">
+          <div class="map-side-head"><div class="eyebrow">ÍNDICE GEOGRÁFICO</div><h3 id="mapSideTitle">Seis regiones</h3><p id="mapSideIntro">Selecciona una región del mapa o de la lista para ver su ficha.</p></div>
+          <div class="map-search"><label for="placeSearch">Buscar lugar</label><input id="placeSearch" type="search" placeholder="Ej. Ocean Beach, Key Lento..." autocomplete="off"></div>
+          <div class="map-filters"><label for="regionFilter">Filtrar por región</label><select id="regionFilter"><option value="all">Todas las regiones</option></select></div>
+          <div class="place-results" id="placeResults" aria-live="polite"></div>
+          <div class="map-selected" id="mapSelected"><span class="eyebrow">REGIÓN SELECCIONADA</span><h4>Vice City</h4><p>Elige una ubicación para consultar su ficha y fuente.</p></div>
         </aside>
       </div>
-      <p class="map-disclaimer">Aviso: este gráfico es una representación conceptual creada para esta web. Las posiciones, distancias, formas y conexiones no son coordenadas oficiales ni un mapa jugable.</p>
+      <p class="map-disclaimer">Importante: Rockstar publica un póster cartográfico oficial con nombres y una cuadrícula, pero no define fronteras administrativas detalladas ni coordenadas jugables para todas las etiquetas. Las posiciones de las regiones en este dibujo son aproximadas; no se deben usar para navegación dentro del juego.</p>
     </section>
-
-    <section class="regions-section" id="regiones"><div class="section-wrap">
-      <div class="section-heading"><div><div class="eyebrow">02 — TERRITORIOS</div><h2>Seis caras de <em>Leonida</em></h2></div><p>Selecciona una región para consultar el resumen de la información publicada oficialmente.</p></div>
-      <div class="region-grid" id="regionCards">
-        <button class="region-card selected" data-region="vice-city"><span class="card-index">01 / CIUDAD</span><span class="card-symbol">▥</span><h3>Vice City</h3><p>La gran metrópolis costera y centro urbano de Leonida.</p><span class="card-more">VER REGIÓN ↗</span></button>
-        <button class="region-card" data-region="keys"><span class="card-index">02 / ISLAS</span><span class="card-symbol">≈</span><h3>Leonida Keys</h3><p>Un conjunto de islas y paisajes tropicales.</p><span class="card-more">VER REGIÓN ↗</span></button>
-        <button class="region-card" data-region="grassrivers"><span class="card-index">03 / HUMEDALES</span><span class="card-symbol">♧</span><h3>Grassrivers</h3><p>Entornos naturales y extensas zonas pantanosas.</p><span class="card-more">VER REGIÓN ↗</span></button>
-        <button class="region-card" data-region="port-gellhorn"><span class="card-index">04 / COSTA</span><span class="card-symbol">⌂</span><h3>Port Gellhorn</h3><p>Una localidad costera dentro del estado.</p><span class="card-more">VER REGIÓN ↗</span></button>
-        <button class="region-card" data-region="ambrosia"><span class="card-index">05 / INDUSTRIA</span><span class="card-symbol">⚙</span><h3>Ambrosia</h3><p>Una región industrial que forma parte de Leonida.</p><span class="card-more">VER REGIÓN ↗</span></button>
-        <button class="region-card" data-region="mount-kalaga"><span class="card-index">06 / NATURALEZA</span><span class="card-symbol">△</span><h3>Mount Kalaga</h3><p>Una región asociada a paisajes montañosos y naturales.</p><span class="card-more">VER REGIÓN ↗</span></button>
-      </div>
+    <section class="regions-section" id="regiones"><div class="section-wrap"><div class="section-heading"><div><div class="eyebrow">02 — TERRITORIOS</div><h2>Seis regiones de <em>Leonida.</em></h2></div><p>Los nombres están confirmados en la web oficial de Rockstar. Las descripciones se limitan a lo que puede sostenerse con sus materiales.</p></div><div class="region-grid" id="regionCards"></div></div></section>
+    <section class="section-wrap characters-section" id="personajes"><div class="section-heading"><div><div class="eyebrow">03 — PROTAGONISTAS</div><h2>Dos vidas. <em>Un destino.</em></h2></div><p>Perfiles breves basados en las biografías oficiales, sin revelar acontecimientos de la historia.</p></div><div class="character-grid">
+      <article class="character-card jason"><div class="character-bg"><span class="character-number">01</span><div class="portrait-placeholder">JD</div></div><div class="character-info"><span class="eyebrow">PROTAGONISTA</span><h3>Jason Duval</h3><p>Tras un tiempo en el ejército intentando dejar atrás su adolescencia, acaba en los Keys trabajando para narcotraficantes locales. Su relación con Lucia puede cambiar su rumbo.</p><span class="character-tag">BIOGRAFÍA OFICIAL</span></div></article>
+      <article class="character-card lucia"><div class="character-bg"><span class="character-number">02</span><div class="portrait-placeholder">LC</div></div><div class="character-info"><span class="eyebrow">PROTAGONISTA</span><h3>Lucia Caminos</h3><p>Su padre le enseñó a luchar desde pequeña. Tras pasar por la penitenciaría de Leonida, sale decidida a tomar las riendas de su vida.</p><span class="character-tag">BIOGRAFÍA OFICIAL</span></div></article>
+    </div><p class="small-note">Las fichas no incluyen imágenes oficiales para evitar reutilizar material protegido sin una licencia específica.</p></section>
+    <section class="stats-section" id="datos"><div class="section-wrap"><div class="eyebrow">04 — DATOS CONFIRMADOS</div><h2>Leonida en <em>contexto.</em></h2><div class="stats-grid"><div class="stat"><strong>6</strong><span>REGIONES</span><small>Nombres publicados por Rockstar</small></div><div class="stat"><strong>5</strong><span>CONDADOS</span><small>Etiquetas del póster oficial</small></div><div class="stat"><strong>2</strong><span>PROTAGONISTAS</span><small>Jason y Lucia</small></div><div class="stat"><strong>19·11·26</strong><span>LANZAMIENTO</span><small>Ya disponible en PS5 y Xbox Series X|S</small></div></div><div class="data-panel"><div><span class="eyebrow">CRITERIO EDITORIAL</span><h3>Primero la evidencia.</h3><p>Los nombres que aparecen en el póster oficial se identifican como referencias oficiales. Las reconstrucciones de fans se citan por separado y nunca se mezclan con los datos confirmados.</p></div><div class="progress-wrap"><div class="progress-label"><span>CATÁLOGO INICIAL</span><b>EN AMPLIACIÓN</b></div><p>La base de lugares incluye nombres de referencia. No afirma que todos sean actividades, interiores o puntos de misión; eso requiere verificación dentro del juego.</p></div></div></div></section>
+    <section class="sources-section section-wrap" id="fuentes"><div><div class="eyebrow">05 — FUENTES Y TRANSPARENCIA</div><h2>Comprueba cada <em>dato.</em></h2><p>La información oficial se enlaza directamente a Rockstar. Las fuentes comunitarias se utilizan como apoyo de investigación, no como autoridad para declarar hechos del juego.</p></div><div class="source-links">
+      <a href="https://www.rockstargames.com/VI/media/artwork-wallpapers" target="_blank" rel="noopener noreferrer"><span>01</span><b>Mapa oficial de Leonida y póster</b><i>↗</i></a>
+      <a href="https://www.rockstargames.com/VI/only-in-leonida/vice-city" target="_blank" rel="noopener noreferrer"><span>02</span><b>Personajes y regiones — Rockstar</b><i>↗</i></a>
+      <a href="https://www.rockstargames.com/newswire/article/k4ak9okk485712/grand-theft-auto-vi-pre-load-begins-on-november-10" target="_blank" rel="noopener noreferrer"><span>03</span><b>Anuncio del mapa oficial — Newswire</b><i>↗</i></a>
+      <a href="https://github.com/rolux/gtadb.org" target="_blank" rel="noopener noreferrer"><span>04</span><b>GTADB — datos comunitarios CC BY 4.0</b><i>↗</i></a>
+      <a href="https://www.reddit.com/r/GTA6/" target="_blank" rel="noopener noreferrer"><span>05</span><b>Comunidad GTA 6 — debates y teorías</b><i>↗</i></a>
     </div></section>
-
-    <section class="section-wrap characters-section" id="personajes">
-      <div class="section-heading"><div><div class="eyebrow">03 — PROTAGONISTAS</div><h2>Dos vidas. <em>Un destino.</em></h2></div><p>Los protagonistas principales, presentados sin revelar acontecimientos de la historia.</p></div>
-      <div class="character-grid">
-        <article class="character-card jason"><div class="character-bg"><span class="character-number">01</span><div class="portrait-placeholder">JD</div></div><div class="character-info"><span class="eyebrow">PROTAGONISTA</span><h3>Jason Duval</h3><p>Ha crecido rodeado de estafadores y delincuentes. Tras intentar dejar atrás su pasado, acaba trabajando para traficantes locales.</p><span class="character-tag">LEONIDA KEYS</span></div></article>
-        <article class="character-card lucia"><div class="character-bg"><span class="character-number">02</span><div class="portrait-placeholder">LC</div></div><div class="character-info"><span class="eyebrow">PROTAGONISTA</span><h3>Lucia Caminos</h3><p>Su padre le enseñó a luchar desde pequeña. Después de pasar por la prisión, busca construir una vida diferente.</p><span class="character-tag">VICE CITY / LEONIDA</span></div></article>
-      </div>
-      <p class="small-note">Descripciones resumidas y sin spoilers, basadas en la presentación oficial de Rockstar Games.</p>
-    </section>
-
-    <section class="stats-section" id="datos"><div class="section-wrap">
-      <div class="eyebrow">04 — LEONIDA EN CIFRAS</div><h2>Lo que sabemos <em>hasta ahora.</em></h2>
-      <div class="stats-grid"><div class="stat"><strong data-count="6">6</strong><span>REGIONES REVELADAS</span><small>Nombradas oficialmente</small></div><div class="stat"><strong>2</strong><span>PROTAGONISTAS</span><small>Jason y Lucia</small></div><div class="stat"><strong>19·11·26</strong><span>LANZAMIENTO</span><small>Fecha anunciada oficialmente</small></div><div class="stat"><strong>0</strong><span>MAPAS OFICIALES COPIADOS</span><small>Cartografía original en esta web</small></div></div>
-      <div class="data-panel"><div><span class="eyebrow">COBERTURA DE LA GUÍA</span><h3>Un proyecto en construcción</h3><p>La web irá incorporando fichas de lugares, actividades y datos contrastados. No se publicarán rumores como si fueran hechos.</p></div><div class="progress-wrap"><div class="progress-label"><span>ESTRUCTURA INICIAL</span><b>35%</b></div><div class="progress-track"><span style="width:35%"></span></div><small>Porcentaje orientativo del desarrollo de esta guía, no del contenido del videojuego.</small></div></div>
-    </div></section>
-
-    <section class="sources-section section-wrap"><div><div class="eyebrow">05 — TRANSPARENCIA</div><h2>Información con <em>fuentes.</em></h2><p>Las fichas se basan en materiales públicos de Rockstar Games. Los elementos no confirmados se identificarán claramente y los mapas conceptuales se etiquetarán como ilustrativos.</p></div><div class="source-links"><a href="https://www.rockstargames.com/VI" target="_blank" rel="noopener noreferrer"><span>01</span><b>Web oficial de GTA VI</b><i>↗</i></a><a href="https://www.rockstargames.com/videos/cpys7u21" target="_blank" rel="noopener noreferrer"><span>02</span><b>Tráiler 2 oficial</b><i>↗</i></a><a href="https://www.rockstargames.com/newswire" target="_blank" rel="noopener noreferrer"><span>03</span><b>Rockstar Newswire</b><i>↗</i></a></div></section>
   </main>
-  <footer><a class="brand footer-brand" href="#inicio"><span class="brand-mark">L<span>·</span></span><span>LEONIDA <b>ATLAS</b><small>PROYECTO DE FANS · NO OFICIAL</small></span></a><p>Este sitio es un proyecto independiente, sin afiliación ni respaldo de Rockstar Games o Take-Two Interactive. Grand Theft Auto y sus marcas pertenecen a sus respectivos titulares.</p><span class="copyright">© 2026 · LEONIDA ATLAS</span></footer>
-</body>
-</html>
+  <footer><a class="brand footer-brand" href="#inicio"><span class="brand-mark">L<span>·</span></span><span>LEONIDA <b>ATLAS</b><small>PROYECTO INDEPENDIENTE · NO OFICIAL</small></span></a><p>Este sitio es una guía de fans independiente, sin afiliación, patrocinio ni respaldo de Rockstar Games o Take-Two Interactive. Grand Theft Auto y sus marcas pertenecen a sus titulares. No se alojan mapas, capturas ni ilustraciones oficiales.</p><span class="copyright">© 2026 · LEONIDA ATLAS</span></footer>
+</body></html>
