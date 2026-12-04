@@ -58,7 +58,7 @@
   }
   function renderPlaces() {
     const query = search.value.trim().toLocaleLowerCase("es");
-    const chosen = filter.value==="all" ? activeRegion : filter.value;
+    const chosen = filter.value;
     const matches = data.places.filter(place => (chosen==="all" || place[1]===chosen) && (!query || (place[0]+" "+place[2]).toLocaleLowerCase("es").includes(query)));
     results.replaceChildren();
     if(!matches.length) {
