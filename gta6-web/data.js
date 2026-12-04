@@ -17,7 +17,7 @@ window.LEONIDA_DATA = {
     ["Leonida Keys","keys","Archipiélago"],["Key Lento","keys","Cayo"],["Southwind","keys","Localidad / zona"],["Watson Bay","keys","Bahía"],["Pelican Valley","keys","Humedal"],["Capri","keys","Localidad"],["Belpoint","keys","Localidad"],["Corsair Key","keys","Cayo"],["Goose Key","keys","Cayo"],["Mile Zero Air Station","keys","Aeródromo"],
     ["Grassrivers","grassrivers","Humedal"],["Hamlet","general","Localidad"],["Lake Leonida","general","Lago"],
     ["Port Gellhorn","port-gellhorn","Localidad"],["Draper Island","port-gellhorn","Isla"],["Buckskin Swamp","port-gellhorn","Pantano"],["Emerald Springs","port-gellhorn","Zona natural"],["Manifest Canyon","port-gellhorn","Cañón"],["Breakwater Quarry","port-gellhorn","Cantera"],["Gellhorn Raceway","port-gellhorn","Circuito"],
-    ["Ambrosia","ambrosia","Localidad"],,
+    ["Ambrosia","ambrosia","Localidad"],
     ["Mount Kalaga National Park","mount-kalaga","Parque nacional"],["Grayson","mount-kalaga","Localidad"],["Bonanza","mount-kalaga","Localidad"],["Millport","mount-kalaga","Localidad"],["Lake Tallaloko","mount-kalaga","Lago"],["Dawson Dam","mount-kalaga","Presa"],["Moreau","mount-kalaga","Localidad"],["MacAlister Gold Mine","mount-kalaga","Mina"]
   ]
 };
