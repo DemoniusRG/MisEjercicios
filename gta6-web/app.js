@@ -32,7 +32,7 @@
     group.setAttribute("aria-label","Seleccionar "+region.name);
     const x = region.x * 9, y = region.y * 6.9;
     group.innerHTML = '<circle class="pin-halo" cx="'+x+'" cy="'+y+'" r="20"></circle><circle class="pin-core" cx="'+x+'" cy="'+y+'" r="8"></circle><text x="'+(x+14)+'" y="'+(y-12)+'">'+safe(region.name)+'</text>';
-    group.addEventListener("click", () => selectRegion(region.id));
+    group.addEventListener("click", () => { filter.value=region.id; selectRegion(region.id); });
     group.addEventListener("keydown", event => { if(event.key==="Enter" || event.key===" "){event.preventDefault();selectRegion(region.id);} });
     markerLayer.append(group);
   });
@@ -84,7 +84,7 @@
     data.regions.forEach((region,index)=>{
       const button=document.createElement("button");button.type="button";button.className="region-card"+(index===0?" selected":"");button.dataset.region=region.id;
       button.innerHTML='<span class="card-index">0'+(index+1)+' / '+safe(region.kind.toUpperCase())+'</span><span class="card-symbol">'+["▥","≈","♧","⌂","⚙","△"][index]+'</span><h3>'+safe(region.name)+'</h3><p>'+safe(region.description)+'</p><span class="card-more">VER REGIÓN ↗</span>';
-      button.addEventListener("click",()=>{selectRegion(region.id);$("#mapa").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});});
+      button.addEventListener("click",()=>{filter.value=region.id;selectRegion(region.id);$("#mapa").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});});
       target.append(button);
     });
   }
