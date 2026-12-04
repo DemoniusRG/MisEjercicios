@@ -1,29 +1,34 @@
 # Hoja de ruta
 
 ## Fase 1 — Investigación y derechos
-- [x] Confirmar estado de lanzamiento y plataformas mediante fuente oficial.
-- [x] Localizar páginas oficiales de personajes, lugares y medios.
-- [x] Documentar las condiciones y política de uso de material de Rockstar.
-- [x] Establecer clasificación de datos y política de recursos.
-- [ ] Verificar permisos de cualquier mapa que se proponga utilizar.
-- [ ] Completar inventario de ubicaciones, personajes, vehículos, animales, actividades y misiones usando fuentes primarias y observación del juego.
+- [x] Revisar el mapa de referencia GTABase y documentar sus funciones.
+- [x] Verificar la declaración de licencia y atribución de GTADB.
+- [x] Fijar una revisión concreta de datos y teselas comunitarias.
+- [x] Documentar límites de precisión y propiedad intelectual.
 
-## Fase 2 — Diseño visual
-- [ ] Arquitectura de información y navegación.
-- [ ] Sistema visual original.
-- [ ] Diseño responsive y accesibilidad.
-- [ ] Prototipo de páginas principales.
+## Fase 2 — Mapa interactivo
+- [x] Sustituir el mapa SVG esquemático por cartografía comunitaria detallada.
+- [x] Desplazamiento con ratón/táctil y zoom.
+- [x] Carga de teselas por nivel de zoom.
+- [x] Marcadores agrupados para reducir carga visual.
+- [x] Búsqueda y filtros por región/categoría.
+- [x] Fichas de ubicación con identificador y fuente.
+- [x] Seguimiento local de ubicaciones encontradas.
+- [x] Controles responsive y pantalla completa.
+- [ ] Verificar visualmente el mapa desplegado en GitHub Pages y ajustar encuadre si fuera necesario.
 
-## Fase 3 — Motor de mapa
-- [ ] Seleccionar únicamente una base cartográfica autorizada.
-- [ ] Zoom, desplazamiento, filtros, búsqueda y panel de detalle.
-- [ ] No publicar mapa ni coordenadas sin verificación y permiso.
+## Fase 3 — Vista 3D urbana
+- [ ] Localizar huellas/modelos de edificios con coordenadas de juego verificables.
+- [ ] Revisar licencias y permisos de cada geometría.
+- [ ] Implementar edificios grises ligeros sin texturas ni interiores.
+- [ ] Activar la capa solo a zoom alto y cargarla por zonas.
+- [ ] Probar rendimiento y controles de cámara.
 
 ## Fases posteriores
-- Base de datos de contenido.
-- Buscador y filtros.
-- Favoritos y progreso local.
-- SEO, rendimiento, pruebas y despliegue.
+- Catálogo de lugares con evidencia y nivel de confianza.
+- Favoritos, notas y marcadores personales.
+- Mejoras de accesibilidad y rendimiento.
+- Pruebas automáticas del flujo de búsqueda y progreso.
 
 ## Criterio de aceptación
-Una fase no se considera terminada hasta probar las funciones, corregir errores conocidos y documentar las limitaciones. No se marcará como completada una función que sea solo decorativa.
+Una función no se considera terminada hasta probarla. No se marcará como completada una función que sea solo decorativa o que dependa de datos inventados.
