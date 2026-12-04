@@ -1,53 +1,40 @@
-# Leonida Atlas — Guía independiente de GTA VI
+# Leonida Atlas — guía independiente de GTA VI
 
-Sitio web informativo en español dedicado a las regiones, personajes y datos públicos de **Grand Theft Auto VI**.
+Atlas informativo en español sobre Leonida, sus regiones, lugares nombrados y personajes.
 
-## Ejecutar localmente
-
-No necesita dependencias ni proceso de compilación.
-
-1. Descarga o clona el repositorio.
-2. Entra en la carpeta `gta6-web`.
-3. Abre `index.html` en un navegador.
-
-También puedes usar la extensión Live Server de Visual Studio Code para servirlo localmente.
+## Ejecutar
+No necesita Node, compilación ni dependencias. Abre `index.html` o usa Live Server desde Visual Studio Code.
 
 ## Estructura
+- `index.html`: estructura y contenido.
+- `styles.css`: diseño responsive y estilos del atlas.
+- `data.js`: catálogo estructurado de regiones, condados y lugares.
+- `app.js`: buscador, filtros, selección de regiones y navegación.
 
-- `index.html`: contenido y estructura semántica.
-- `styles.css`: diseño responsive, mapa esquemático y estilos.
-- `app.js`: selección interactiva de regiones y navegación móvil.
+## Mapa y rendimiento
+- Mapa vectorial SVG propio, sin imágenes pesadas, librerías cartográficas ni teselas remotas.
+- Se dibuja en el navegador con un número pequeño de elementos y se adapta a pantallas pequeñas.
+- El catálogo se filtra en memoria; no realiza peticiones de red.
+- El mapa no carga hasta que se visita una URL ni descarga mapas de terceros.
+- Las posiciones de las regiones son orientativas. No son coordenadas del juego ni límites administrativos oficiales.
+- En la página se enlaza el póster original de Rockstar para consultar el detalle cartográfico auténtico.
 
-## Funcionalidades iniciales
+## Fuentes y metodología
+- Rockstar Games — mapa oficial y póster: https://www.rockstargames.com/VI/media/artwork-wallpapers
+- Rockstar Games — regiones, personajes y biografías: https://www.rockstargames.com/VI/only-in-leonida/vice-city
+- Rockstar Newswire — anuncio de descarga del mapa oficial (3 noviembre 2026): https://www.rockstargames.com/newswire/article/k4ak9okk485712/grand-theft-auto-vi-pre-load-begins-on-november-10
+- GTADB: https://github.com/rolux/gtadb.org
+- Comunidad: https://www.reddit.com/r/GTA6/
 
-- Diseño adaptable a móvil, tablet y escritorio.
-- Navegación por secciones.
-- Mapa regional esquemático con seis regiones seleccionables.
-- Fichas informativas de regiones y protagonistas.
-- Indicadores y fuentes oficiales.
-- Navegación accesible por teclado en el mapa.
+La web distingue entre nombres publicados oficialmente y detalles que requieren comprobación dentro del juego. Los listados comunitarios sirven como apoyo de investigación, no como confirmación de misiones, interiores, accesos o actividades. Los límites de condados/regiones no se dibujan como fronteras oficiales porque el póster no los publica.
 
-## Criterios editoriales y derechos de autor
+## Derechos de autor
+Proyecto de fans independiente, sin afiliación ni respaldo de Rockstar Games o Take-Two Interactive.
+- No se redistribuye ni se aloja el póster, mapa, capturas, música, logotipos o ilustraciones oficiales.
+- El dibujo del mapa y la ilustración urbana son diseños propios y esquemáticos.
+- Los nombres y marcas pertenecen a sus titulares.
+- No se copian teselas, fotos ni mapas de la comunidad.
+- Si en el futuro se incorporan datos de GTADB, se deberá mantener atribución y cumplir CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 
-Este es un proyecto de fans independiente y no está afiliado, patrocinado ni respaldado por Rockstar Games o Take-Two Interactive.
-
-- No se utilizan logotipos, capturas, ilustraciones oficiales, música ni mapas extraídos del videojuego.
-- La ilustración urbana y el mapa regional son diseños originales y conceptuales.
-- Los nombres Grand Theft Auto VI, Rockstar Games y demás marcas pertenecen a sus respectivos titulares.
-- Los datos se resumen con redacción propia y se enlazan a fuentes públicas.
-- Los rumores y las reconstrucciones de la comunidad no se presentan como información confirmada.
-- Antes de añadir imágenes de terceros, se comprobarán sus licencias y permisos.
-
-## Fuentes de referencia
-
-- [Web oficial de GTA VI](https://www.rockstargames.com/VI)
-- [Tráiler 2 oficial](https://www.rockstargames.com/videos/cpys7u21)
-- [Rockstar Newswire](https://www.rockstargames.com/newswire)
-
-## Próximas mejoras
-
-- Fichas ampliadas de localizaciones y puntos de interés.
-- Buscador y filtros por región y categoría.
-- Base de datos de lugares con fuente y nivel de verificación.
-- Mapa más detallado basado en datos propios y comprobables.
-- Sección de novedades y cambios con fecha de actualización.
+## Limitaciones conocidas
+El atlas no sustituye al mapa oficial ni a una guía completa del juego. Las ubicaciones precisas, puntos de interés interactivos, actividades, coleccionables, rutas y coordenadas deben añadirse solo después de comprobarlos en el juego o en fuentes verificables.
