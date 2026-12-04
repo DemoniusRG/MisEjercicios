@@ -56,7 +56,7 @@
     L.tileLayer(TILE_URL, {
       tileSize: 256, minZoom: 0, maxZoom: 6, noWrap: true, bounds: MAP_BOUNDS,
       keepBuffer: 3, updateWhenIdle: true, updateWhenZooming: false,
-      attribution: '<a href="https://github.com/rolux/gtadb.org" target="_blank" rel="noopener">GTADB and contributors</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>'
+      attribution: '<a href="https://map.gtadb.org" target="_blank" rel="noopener">GTA VI Map Tiles — GTADB.org</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>'
     }).addTo(map);
     cluster = L.markerClusterGroup({
       chunkedLoading: true, chunkInterval: 80, chunkDelay: 20,
