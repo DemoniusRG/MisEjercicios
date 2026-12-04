@@ -162,6 +162,7 @@
       if(!response.ok)throw new Error("HTTP "+response.status);
       const raw=await response.json();
       allPlaces=normalizePlaces(raw);
+      const totalNode=$("#placeTotal");if(totalNode)totalNode.textContent=allPlaces.length.toLocaleString("es");
       markerById=new Map();
       allPlaces.forEach(makeMarker);
       addFilterOptions();
