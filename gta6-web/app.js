@@ -1,43 +1,94 @@
-const regions = {
-  "vice-city": {name:"Vice City",type:"CIUDAD PRINCIPAL",icon:"⌁",number:"01 / 06",description:"La emblemática metrópolis costera vuelve como uno de los grandes escenarios de Leonida. Rockstar la describe como una ciudad que conserva su fama de sol y diversión.",category:"Ciudad"},
-  "keys": {name:"Leonida Keys",type:"ISLAS TROPICALES",icon:"≈",number:"02 / 06",description:"Una región insular de Leonida. Su nombre y presencia forman parte de las localizaciones presentadas oficialmente.",category:"Archipiélago"},
-  "grassrivers": {name:"Grassrivers",type:"HUMEDALES",icon:"♧",number:"03 / 06",description:"Una región de paisajes naturales y humedales que amplía el mundo más allá del entorno urbano de Vice City.",category:"Región natural"},
-  "port-gellhorn": {name:"Port Gellhorn",type:"LOCALIDAD COSTERA",icon:"⌂",number:"04 / 06",description:"Una de las localidades nombradas por Rockstar dentro del estado ficticio de Leonida.",category:"Localidad"},
-  "ambrosia": {name:"Ambrosia",type:"REGIÓN INDUSTRIAL",icon:"⚙",number:"05 / 06",description:"Una región identificada oficialmente en los materiales de presentación de Leonida. Esta guía evita atribuirle detalles no confirmados.",category:"Región"},
-  "mount-kalaga": {name:"Mount Kalaga",type:"PAISAJE NATURAL",icon:"△",number:"06 / 06",description:"Una de las seis regiones anunciadas oficialmente. Su nombre alude a un entorno montañoso, sin que este esquema indique su ubicación real.",category:"Región natural"}
-};
-const detail = document.getElementById("regionDetail");
-const mapRegions = [...document.querySelectorAll(".map-region")];
-const cards = [...document.querySelectorAll(".region-card")];
-function selectRegion(id){
-  const item = regions[id];
-  if(!item) return;
-  mapRegions.forEach(el=>el.classList.toggle("active",el.dataset.region===id));
-  cards.forEach(el=>el.classList.toggle("selected",el.dataset.region===id));
-  detail.innerHTML = `<div class="detail-number">REGIÓN DESTACADA <span>${item.number}</span></div><div class="detail-icon">${item.icon}</div><div class="eyebrow">${item.type}</div><h3>${item.name}</h3><p>${item.description}</p><div class="detail-meta"><span>TIPO</span><b>${item.category}</b></div><div class="detail-meta"><span>ESTADO</span><b><i class="confirmed-dot"></i> Nombre confirmado oficialmente</b></div><a class="detail-source" href="https://www.rockstargames.com/VI" target="_blank" rel="noopener noreferrer">Consultar fuente oficial ↗</a>`;
-}
-mapRegions.forEach(el=>{
-  el.addEventListener("click",()=>selectRegion(el.dataset.region));
-  el.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();selectRegion(el.dataset.region)}});
-});
-cards.forEach(el=>el.addEventListener("click",()=>{selectRegion(el.dataset.region);document.getElementById("mapa").scrollIntoView({behavior:"smooth",block:"center"})}));
-const menuToggle=document.getElementById("menuToggle");
-const nav=document.getElementById("mainNav");
-menuToggle.addEventListener("click",()=>{
-  const open=nav.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded",String(open));
-  menuToggle.setAttribute("aria-label",open?"Cerrar menú":"Abrir menú");
-});
-nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false")}));
-const sections=[...document.querySelectorAll("main section[id]")];
-const navLinks=[...nav.querySelectorAll("a")];
-if("IntersectionObserver" in window){
-  const observer=new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){
-        navLinks.forEach(link=>link.classList.toggle("active",link.getAttribute("href")==="#"+entry.target.id));
-      }
+(() => {
+  "use strict";
+  const data = window.LEONIDA_DATA;
+  if (!data) return;
+  const $ = (selector) => document.querySelector(selector);
+  const markerLayer = $("#regionMarkers");
+  const results = $("#placeResults");
+  const search = $("#placeSearch");
+  const filter = $("#regionFilter");
+  const selectedPanel = $("#mapSelected");
+  const regionById = new Map(data.regions.map(region => [region.id, region]));
+  let activeRegion = "vice-city";
+  let activePlace = "";
+
+  const safe = value => String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+  data.regions.forEach(region => {
+    const option = document.createElement("option");
+    option.value = region.id;
+    option.textContent = region.name;
+    filter.append(option);
+    const group = document.createElementNS("http://www.w3.org/2000/svg","g");
+    group.setAttribute("class","region-pin");
+    group.setAttribute("data-region",region.id);
+    group.setAttribute("tabindex","0");
+    group.setAttribute("role","button");
+    group.setAttribute("aria-label","Seleccionar "+region.name);
+    const x = region.x * 9, y = region.y * 6.9;
+    group.innerHTML = '<circle class="pin-halo" cx="'+x+'" cy="'+y+'" r="20"></circle><circle class="pin-core" cx="'+x+'" cy="'+y+'" r="8"></circle><text x="'+(x+14)+'" y="'+(y-12)+'">'+safe(region.name)+'</text>';
+    group.addEventListener("click", () => selectRegion(region.id));
+    group.addEventListener("keydown", event => { if(event.key==="Enter" || event.key===" "){event.preventDefault();selectRegion(region.id);} });
+    markerLayer.append(group);
+  });
+
+  function selectRegion(id) {
+    const region = regionById.get(id);
+    if (!region) return;
+    activeRegion = id;
+    activePlace = "";
+    markerLayer.querySelectorAll(".region-pin").forEach(pin => pin.classList.toggle("active",pin.dataset.region===id));
+    $("#mapSideTitle").textContent = region.name;
+    $("#mapSideIntro").textContent = region.description;
+    renderPlaces();
+    selectedPanel.innerHTML = '<span class="eyebrow">REGIÓN SELECCIONADA</span><h4>'+safe(region.name)+'</h4><p>'+safe(region.description)+'</p><a href="'+safe(region.official)+'" target="_blank" rel="noopener noreferrer">Abrir ficha oficial de Rockstar ↗</a>';
+    document.querySelectorAll(".region-card").forEach(card=>card.classList.toggle("selected",card.dataset.region===id));
+  }
+  function selectPlace(place) {
+    activePlace = place[0];
+    const region = regionById.get(place[1]);
+    selectedPanel.innerHTML = '<span class="eyebrow">LUGAR DEL CATÁLOGO</span><h4>'+safe(place[0])+'</h4><p>'+safe(place[2])+' · Referencia nominal incluida en el póster o material público de Leonida. La ficha no presupone que sea una actividad o interior.</p><a href="https://www.rockstargames.com/VI/media/artwork-wallpapers" target="_blank" rel="noopener noreferrer">Consultar mapa oficial ↗</a>';
+    results.querySelectorAll(".place-item").forEach(item=>item.classList.toggle("active",item.dataset.place===activePlace));
+    if(region && activeRegion!==region.id) {
+      activeRegion=region.id;
+      markerLayer.querySelectorAll(".region-pin").forEach(pin=>pin.classList.toggle("active",pin.dataset.region===activeRegion));
+      $("#mapSideTitle").textContent=region.name;
+      $("#mapSideIntro").textContent=region.description;
+      document.querySelectorAll(".region-card").forEach(card=>card.classList.toggle("selected",card.dataset.region===activeRegion));
+    }
+  }
+  function renderPlaces() {
+    const query = search.value.trim().toLocaleLowerCase("es");
+    const chosen = filter.value==="all" ? activeRegion : filter.value;
+    const matches = data.places.filter(place => (chosen==="all" || place[1]===chosen) && (!query || (place[0]+" "+place[2]).toLocaleLowerCase("es").includes(query)));
+    results.replaceChildren();
+    if(!matches.length) {
+      const empty=document.createElement("p");empty.className="empty-results";empty.textContent="No hay coincidencias. Prueba otro término o región.";results.append(empty);return;
+    }
+    const fragment=document.createDocumentFragment();
+    matches.forEach(place=>{
+      const button=document.createElement("button");button.type="button";button.className="place-item"+(activePlace===place[0]?" active":"");button.dataset.place=place[0];
+      button.innerHTML='<span class="place-mark"></span><span>'+safe(place[0])+'</span><small>'+safe(place[2])+'</small>';
+      button.addEventListener("click",()=>selectPlace(place));
+      fragment.append(button);
     });
-  },{rootMargin:"-35% 0px -55% 0px"});
-  sections.forEach(section=>observer.observe(section));
-}
+    results.append(fragment);
+  }
+  function renderRegionCards() {
+    const target=$("#regionCards");
+    data.regions.forEach((region,index)=>{
+      const button=document.createElement("button");button.type="button";button.className="region-card"+(index===0?" selected":"");button.dataset.region=region.id;
+      button.innerHTML='<span class="card-index">0'+(index+1)+' / '+safe(region.kind.toUpperCase())+'</span><span class="card-symbol">'+["▥","≈","♧","⌂","⚙","△"][index]+'</span><h3>'+safe(region.name)+'</h3><p>'+safe(region.description)+'</p><span class="card-more">VER REGIÓN ↗</span>';
+      button.addEventListener("click",()=>{selectRegion(region.id);$("#mapa").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});});
+      target.append(button);
+    });
+  }
+  search.addEventListener("input",renderPlaces);
+  filter.addEventListener("change",()=>{activeRegion=filter.value==="all"?"vice-city":filter.value;selectRegion(activeRegion);});
+  const menuToggle=$("#menuToggle"),nav=$("#mainNav");
+  menuToggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));menuToggle.setAttribute("aria-label",open?"Cerrar menú":"Abrir menú");});
+  nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");}));
+  const sections=[...document.querySelectorAll("main section[id]")],navLinks=[...nav.querySelectorAll("a")];
+  if("IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)navLinks.forEach(link=>link.classList.toggle("active",link.getAttribute("href")==="#"+entry.target.id));}),{rootMargin:"-35% 0px -55% 0px"});sections.forEach(section=>observer.observe(section));}
+  renderRegionCards();
+  selectRegion("vice-city");
+})();
