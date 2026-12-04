@@ -11,6 +11,12 @@
   const regionById = new Map(data.regions.map(region => [region.id, region]));
   let activeRegion = "vice-city";
   let activePlace = "";
+  let mapZoom = 1;
+  const mapSvg = $("#leonidaMap");
+  function setZoom(next){mapZoom=Math.max(1,Math.min(2.4,next));const width=900/mapZoom,height=690/mapZoom;mapSvg.setAttribute("viewBox",((900-width)/2)+" "+((690-height)/2)+" "+width+" "+height);}
+  $("#zoomIn").addEventListener("click",()=>setZoom(mapZoom*1.2));
+  $("#zoomOut").addEventListener("click",()=>setZoom(mapZoom/1.2));
+  $("#zoomReset").addEventListener("click",()=>setZoom(1));
 
   const safe = value => String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
   data.regions.forEach(region => {
@@ -83,7 +89,7 @@
     });
   }
   search.addEventListener("input",renderPlaces);
-  filter.addEventListener("change",()=>{activeRegion=filter.value==="all"?"vice-city":filter.value;selectRegion(activeRegion);});
+  filter.addEventListener("change",()=>{activeRegion=filter.value==="all"?"vice-city":filter.value;selectRegion(activeRegion);if(filter.value==="all"){$("#mapSideTitle").textContent="Todas las regiones";$("#mapSideIntro").textContent="Mostrando el catálogo completo de nombres y referencias de Leonida.";}});
   const menuToggle=$("#menuToggle"),nav=$("#mainNav");
   menuToggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));menuToggle.setAttribute("aria-label",open?"Cerrar menú":"Abrir menú");});
   nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");}));
