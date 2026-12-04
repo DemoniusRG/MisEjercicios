@@ -6,6 +6,17 @@
   const SOURCE_COMMIT = "c47b7afd83b5578cfd4a8ecda4cb38684eeab658";
   const MAP_BOUNDS = [[-10240, -12032], [12032, 5120]];
   const regions = window.LEONIDA_REGIONS || [];
+  const CATEGORY_TAGS = new Set([
+    "enterable","residential","retail","transportation","natural","industrial","hotel","leisure",
+    "government","events","utilities","landmark","public","restaurant","office","service",
+    "bus","gas","food","clothes","supermarket","hair","train","bar","marina","airport","guns",
+    "sculpture","metromover","fence","shoes","vendor","modshop","electronics","tennis","metro",
+    "curiosity","safehouse","racetrack","police","tattoos","hospital","pay'n'spray","liquor",
+    "jewels","stripclub","nightclub","fastfood","gym","agriculture","ice","bank","drinks","blimp",
+    "carwash","airbase","ferriswheel","golf","bikeshop","clothing","volleyball","pharmacy",
+    "church","garage","diamonds","recreation","point-of-interest"
+  ]);
+  const CATEGORY_PRIORITY = ["restaurant","hotel","retail","transportation","industrial","natural","leisure","government","utilities","landmark","public","office","service","residential","enterable"];
   const regionFilter = $("#regionFilter");
   const categoryFilter = $("#categoryFilter");
   const search = $("#placeSearch");
@@ -70,11 +81,12 @@
       const name = String(value[0] || "");
       const x = Number(value[1][0]), y = Number(value[1][1]);
       if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
-      const tags = Array.isArray(value[6]) ? value[6].map(String) : [];
+      const rawTags = Array.isArray(value[6]) ? value[6].map(tag => String(tag).replace(/^#/,"")) : [];
+      const tags = [...new Set(rawTags.filter(tag => CATEGORY_TAGS.has(tag)))];
       const area = name.split(",").slice(1).join(",").trim();
       const regionId = regionFor(name);
-      const primaryTag = tags.find(tag => !tag.startsWith("#")) || tags[0] || "unclassified";
-      return {id, name:displayName(name), rawName:name, x, y, tags, category:primaryTag.replace(/^#/,""), area, regionId, source:"GTADB"};
+      const category = CATEGORY_PRIORITY.find(tag => tags.includes(tag)) || tags[0] || "other";
+      return {id, name:displayName(name), rawName:name, x, y, tags, category, area, regionId, source:"GTADB"};
     }).filter(Boolean);
   }
   function makeMarker(place) {
@@ -90,7 +102,7 @@
     regions.forEach(region => {
       const option=document.createElement("option");option.value=region.id;option.textContent=region.name;regionFilter.append(option);
     });
-    const tags=[...new Set(allPlaces.flatMap(place=>place.tags.map(tag=>tag.replace(/^#/,""))).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
+    const tags=[...new Set(allPlaces.flatMap(place=>place.tags))].sort((a,b)=>a.localeCompare(b,"es"));
     tags.forEach(tag=>{const option=document.createElement("option");option.value=tag;option.textContent=tag.replace(/[-_]/g," ");categoryFilter.append(option);});
   }
   function matchesFilters(place) {
@@ -99,7 +111,7 @@
     const haystack=(place.name+" "+place.area+" "+place.id+" "+place.tags.join(" ")).toLocaleLowerCase("es");
     return (!query || haystack.includes(query)) &&
       (region==="all" || place.regionId===region) &&
-      (category==="all" || place.tags.some(tag=>tag.replace(/^#/,"")===category));
+      (category==="all" || place.tags.includes(category));
   }
   function renderResults() {
     visiblePlaces=allPlaces.filter(matchesFilters);
